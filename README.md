@@ -5,7 +5,7 @@ Simple node + puppeter ready docker image
 
 # Existing Packages
 ## Lastest
-Use a NodeJs 20.x image
+Use a NodeJs 26.x image
 ```
 $ docker pull ghcr.io/billinteam/node-puppeter-image:latest
 ````
