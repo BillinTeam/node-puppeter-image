@@ -31,4 +31,4 @@ jobs:
           push: true
           pull: true
           no-cache: true
-          tags: ${{ vars.REGISTRY_REPOSITORY }}/puppeter:2.26.1
+          tags: ${{ vars.REGISTRY_REPOSITORY }}/puppeter:0.20.0
