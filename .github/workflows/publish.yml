@@ -9,24 +9,26 @@ on:
 
 jobs:
   push_to_registry:
-    name: Push Docker image to GitHub Packages
+    name: Push Docker image to GCP Artifact Registry
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
       - name: Login to GCR
         uses: docker/login-action@v3
         with:
           registry: europe-west1-docker.pkg.dev
-          username: oauth2accesstoken
+          username: _json_key
           password: ${{ secrets.GCP_ARTIFACT_REGISTRY_KEY }}
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
-          context: ./context
-          file: ./docker/Puppeter/Dockerfile
+          context: .
+          file: ./Dockerfile
           push: true
+          pull: true
+          no-cache: true
           tags: ${{ vars.REGISTRY_REPOSITORY }}/puppeter:2.26.1
-  
